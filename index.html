@@ -3,23 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiwi Learning Hub</title>
+    <title>Home</title>
     <style>
-        body, html {
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
             margin: 0;
-            padding: 0;
-            height: 100%;
-            overflow: hidden;
+            background-color: #f8fafc;
+            color: #0f172a;
         }
-        iframe {
-            width: 100%;
-            height: 100%;
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #2563eb;
             border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
         }
     </style>
 </head>
 <body>
-    <!-- Replace the src URL with either https://tutor.wf or https://us.com -->
-    <iframe src="https://tutor.wf" title="Kiwi Learning Hub" allowfullscreen></iframe>
+
+    <button onclick="openBlank('https://tutor.wf')">Launch</button>
+
+    <script>
+        function openBlank(url) {
+            // Open a new about:blank window
+            const win = window.open('about:blank', '_blank');
+            
+            // Check if the browser's popup blocker stopped it
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                alert('Please allow pop-ups for this site to open the window.');
+                return;
+            }
+
+            // Style the about:blank document and inject a full-screen iframe
+            win.document.title = 'New Tab';
+            const style = win.document.createElement('style');
+            style.textContent = `
+                body, html {
+                    margin: 0;
+                    padding: 0;
+                    height: 100%;
+                    overflow: hidden;
+                }
+                iframe {
+                    width: 100%;
+                    height: 100%;
+                    border: none;
+                }
+            `;
+            win.document.head.appendChild(style);
+
+            const iframe = win.document.createElement('iframe');
+            iframe.src = url;
+            iframe.allow = 'fullscreen';
+            win.document.body.appendChild(iframe);
+        }
+    </script>
+
 </body>
 </html>
